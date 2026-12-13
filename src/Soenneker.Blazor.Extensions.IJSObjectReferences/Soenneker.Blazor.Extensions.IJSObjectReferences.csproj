@@ -46,6 +46,6 @@
 
     <ItemGroup>
       <PackageReference Include="Microsoft.JSInterop" Version="11.0.1" />
-      <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.140" />
+      <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.141" />
     </ItemGroup>
 </Project>
