@@ -64,17 +64,7 @@ public static class IJSObjectReferencesExtensions
         JsonTypeInfo<T> jsonTypeInfo, params object?[]? args)
     {
         ArgumentNullException.ThrowIfNull(jsonTypeInfo);
-        ArgumentNullException.ThrowIfNull(module);
-        JsonElement result;
-        try
-        {
-            result = await module.InvokeAsync<JsonElement>(identifier, args).NoSync();
-        }
-        catch (JSException exception)
-        {
-            throw new JSException($"JavaScript operation '{identifier}' failed: {exception.Message}", exception);
-        }
-
+        JsonElement result = await module.InvokeWithContextAsync<JsonElement>(identifier, args).NoSync();
         return result.Deserialize(jsonTypeInfo);
     }
     /// <summary>
@@ -121,17 +111,7 @@ public static class IJSObjectReferencesExtensions
         JsonTypeInfo<T> jsonTypeInfo, CancellationToken cancellationToken, params object?[]? args)
     {
         ArgumentNullException.ThrowIfNull(jsonTypeInfo);
-        ArgumentNullException.ThrowIfNull(module);
-        JsonElement result;
-        try
-        {
-            result = await module.InvokeAsync<JsonElement>(identifier, cancellationToken, args).NoSync();
-        }
-        catch (JSException exception)
-        {
-            throw new JSException($"JavaScript operation '{identifier}' failed: {exception.Message}", exception);
-        }
-
+        JsonElement result = await module.InvokeWithContextAsync<JsonElement>(identifier, cancellationToken, args).NoSync();
         return result.Deserialize(jsonTypeInfo);
     }
     /// <summary>
@@ -178,17 +158,7 @@ public static class IJSObjectReferencesExtensions
         JsonTypeInfo<T> jsonTypeInfo, TimeSpan timeout, params object?[]? args)
     {
         ArgumentNullException.ThrowIfNull(jsonTypeInfo);
-        ArgumentNullException.ThrowIfNull(module);
-        JsonElement result;
-        try
-        {
-            result = await module.InvokeAsync<JsonElement>(identifier, timeout, args).NoSync();
-        }
-        catch (JSException exception)
-        {
-            throw new JSException($"JavaScript operation '{identifier}' failed: {exception.Message}", exception);
-        }
-
+        JsonElement result = await module.InvokeWithContextAsync<JsonElement>(identifier, timeout, args).NoSync();
         return result.Deserialize(jsonTypeInfo);
     }
 }
